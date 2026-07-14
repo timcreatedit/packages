@@ -5,10 +5,10 @@ issue_tracker: https://github.com/flutter/flutter/issues?q=is%3Aissue+is%3Aopen+
 version: 22.7.4 # This must match the version in lib/generator_tools.dart
 
 environment:
-  sdk: ^3.4.0
+  sdk: ^3.7.0
 
 dependencies:
-  analyzer: ">=6.0.0 <8.0.0"
+  analyzer: 8.1.1
   args: ^2.1.0
   code_builder: ^4.10.0
   collection: ^1.15.0
