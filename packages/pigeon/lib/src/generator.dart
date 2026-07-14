@@ -11,13 +11,13 @@ abstract class InternalOptions {}
 /// An abstract base class of generators.
 ///
 /// This provides the structure that is common across generators for different languages.
-abstract class Generator<InternalOptions> {
+abstract class Generator<OptionsT> {
   /// Constructor.
   const Generator();
 
   /// Generates files for specified language with specified [generatorOptions]
   void generate(
-    InternalOptions generatorOptions,
+    OptionsT generatorOptions,
     Root root,
     StringSink sink, {
     required String dartPackageName,
@@ -25,14 +25,13 @@ abstract class Generator<InternalOptions> {
 }
 
 /// An abstract base class that enforces code generation across platforms.
-abstract class StructuredGenerator<InternalOptions>
-    extends Generator<InternalOptions> {
+abstract class StructuredGenerator<OptionsT> extends Generator<OptionsT> {
   /// Constructor.
   const StructuredGenerator();
 
   @override
   void generate(
-    InternalOptions generatorOptions,
+    OptionsT generatorOptions,
     Root root,
     StringSink sink, {
     required String dartPackageName,
@@ -106,12 +105,7 @@ abstract class StructuredGenerator<InternalOptions>
       dartPackageName: dartPackageName,
     );
 
-    writeApis(
-      generatorOptions,
-      root,
-      indent,
-      dartPackageName: dartPackageName,
-    );
+    writeApis(generatorOptions, root, indent, dartPackageName: dartPackageName);
 
     writeCloseNamespace(
       generatorOptions,
@@ -123,7 +117,7 @@ abstract class StructuredGenerator<InternalOptions>
 
   /// Adds specified headers to [indent].
   void writeFilePrologue(
-    InternalOptions generatorOptions,
+    OptionsT generatorOptions,
     Root root,
     Indent indent, {
     required String dartPackageName,
@@ -131,7 +125,7 @@ abstract class StructuredGenerator<InternalOptions>
 
   /// Writes specified imports to [indent].
   void writeFileImports(
-    InternalOptions generatorOptions,
+    OptionsT generatorOptions,
     Root root,
     Indent indent, {
     required String dartPackageName,
@@ -141,7 +135,7 @@ abstract class StructuredGenerator<InternalOptions>
   ///
   /// This method is not required, and does not need to be overridden.
   void writeOpenNamespace(
-    InternalOptions generatorOptions,
+    OptionsT generatorOptions,
     Root root,
     Indent indent, {
     required String dartPackageName,
@@ -151,7 +145,7 @@ abstract class StructuredGenerator<InternalOptions>
   ///
   /// This method is not required, and does not need to be overridden.
   void writeCloseNamespace(
-    InternalOptions generatorOptions,
+    OptionsT generatorOptions,
     Root root,
     Indent indent, {
     required String dartPackageName,
@@ -161,7 +155,7 @@ abstract class StructuredGenerator<InternalOptions>
   ///
   /// This method is not required, and does not need to be overridden.
   void writeGeneralUtilities(
-    InternalOptions generatorOptions,
+    OptionsT generatorOptions,
     Root root,
     Indent indent, {
     required String dartPackageName,
@@ -171,7 +165,7 @@ abstract class StructuredGenerator<InternalOptions>
   ///
   /// Can be overridden to add extra code before/after enums.
   void writeEnums(
-    InternalOptions generatorOptions,
+    OptionsT generatorOptions,
     Root root,
     Indent indent, {
     required String dartPackageName,
@@ -189,7 +183,7 @@ abstract class StructuredGenerator<InternalOptions>
 
   /// Writes a single Enum to [indent]. This is needed in most generators.
   void writeEnum(
-    InternalOptions generatorOptions,
+    OptionsT generatorOptions,
     Root root,
     Indent indent,
     Enum anEnum, {
@@ -200,7 +194,7 @@ abstract class StructuredGenerator<InternalOptions>
   ///
   /// Can be overridden to add extra code before/after apis.
   void writeDataClasses(
-    InternalOptions generatorOptions,
+    OptionsT generatorOptions,
     Root root,
     Indent indent, {
     required String dartPackageName,
@@ -218,7 +212,7 @@ abstract class StructuredGenerator<InternalOptions>
 
   /// Writes the custom codec to [indent].
   void writeGeneralCodec(
-    InternalOptions generatorOptions,
+    OptionsT generatorOptions,
     Root root,
     Indent indent, {
     required String dartPackageName,
@@ -226,7 +220,7 @@ abstract class StructuredGenerator<InternalOptions>
 
   /// Writes a single data class to [indent].
   void writeDataClass(
-    InternalOptions generatorOptions,
+    OptionsT generatorOptions,
     Root root,
     Indent indent,
     Class classDefinition, {
@@ -235,7 +229,7 @@ abstract class StructuredGenerator<InternalOptions>
 
   /// Writes a single class encode method to [indent].
   void writeClassEncode(
-    InternalOptions generatorOptions,
+    OptionsT generatorOptions,
     Root root,
     Indent indent,
     Class classDefinition, {
@@ -244,7 +238,7 @@ abstract class StructuredGenerator<InternalOptions>
 
   /// Writes a single class decode method to [indent].
   void writeClassDecode(
-    InternalOptions generatorOptions,
+    OptionsT generatorOptions,
     Root root,
     Indent indent,
     Class classDefinition, {
@@ -255,7 +249,7 @@ abstract class StructuredGenerator<InternalOptions>
   ///
   /// Can be overridden to add extra code before/after classes.
   void writeApis(
-    InternalOptions generatorOptions,
+    OptionsT generatorOptions,
     Root root,
     Indent indent, {
     required String dartPackageName,
@@ -300,7 +294,7 @@ abstract class StructuredGenerator<InternalOptions>
 
   /// Writes a single Flutter Api to [indent].
   void writeFlutterApi(
-    InternalOptions generatorOptions,
+    OptionsT generatorOptions,
     Root root,
     Indent indent,
     AstFlutterApi api, {
@@ -309,7 +303,7 @@ abstract class StructuredGenerator<InternalOptions>
 
   /// Writes a single Host Api to [indent].
   void writeHostApi(
-    InternalOptions generatorOptions,
+    OptionsT generatorOptions,
     Root root,
     Indent indent,
     AstHostApi api, {
@@ -318,7 +312,7 @@ abstract class StructuredGenerator<InternalOptions>
 
   /// Writes the implementation of an `InstanceManager` to [indent].
   void writeInstanceManager(
-    InternalOptions generatorOptions,
+    OptionsT generatorOptions,
     Root root,
     Indent indent, {
     required String dartPackageName,
@@ -327,7 +321,7 @@ abstract class StructuredGenerator<InternalOptions>
   /// Writes the implementation of the API for the `InstanceManager` to
   /// [indent].
   void writeInstanceManagerApi(
-    InternalOptions generatorOptions,
+    OptionsT generatorOptions,
     Root root,
     Indent indent, {
     required String dartPackageName,
@@ -344,14 +338,14 @@ abstract class StructuredGenerator<InternalOptions>
   /// needs to create its own codec (it has methods/fields/constructor that use
   /// a data class) it should extend this codec and not `StandardMessageCodec`.
   void writeProxyApiBaseCodec(
-    InternalOptions generatorOptions,
+    OptionsT generatorOptions,
     Root root,
     Indent indent,
   ) {}
 
   /// Writes a single Proxy Api to [indent].
   void writeProxyApi(
-    InternalOptions generatorOptions,
+    OptionsT generatorOptions,
     Root root,
     Indent indent,
     AstProxyApi api, {
@@ -360,7 +354,7 @@ abstract class StructuredGenerator<InternalOptions>
 
   /// Writes a single event channel Api to [indent].
   void writeEventChannelApi(
-    InternalOptions generatorOptions,
+    OptionsT generatorOptions,
     Root root,
     Indent indent,
     AstEventChannelApi api, {
